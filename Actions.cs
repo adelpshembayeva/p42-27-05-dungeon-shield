@@ -8,6 +8,7 @@ public static class Actions
     //   — если на клетке живой монстр, игрок не идёт, а бьёт его;
     //   — в выход без ключа пройти нельзя;
     //   — если на клетке лежит предмет, игрок подбирает его;
+    //   — если игрок встал на ловушку, он теряет 3 HP;
     //   — если игрок встал на выход, игра выиграна.
     public static string Move(Game game, int dx, int dy)
     {
@@ -28,6 +29,12 @@ public static class Actions
 
         player.MoveTo(newX, newY);
         string message = "Вы перешли на клетку (" + newX + ", " + newY + ").";
+
+        if (game.Map.IsTrap(newX, newY))
+        {
+            player.TakeDamage(3);
+            message += " Ловушка! -3 HP.";
+        }
 
         FloorItem loot = game.FindLootAt(newX, newY);
         if (loot != null)
