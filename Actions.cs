@@ -63,6 +63,7 @@ public static class Actions
     // первый предмет в сумке — номер 1, второй — номер 2 и так далее.
     //   — зелье лечит и исчезает из сумки;
     //   — оружие игрок берёт в руки; оружие, которое было в руках, возвращается в сумку;
+    //   — броню игрок надевает; старая броня возвращается в сумку;
     //   — ключ использовать нельзя: он сам сработает на выходе.
     public static string UseItem(Game game, int number)
     {
@@ -88,6 +89,16 @@ public static class Actions
             if (old != null)
                 player.Bag.Add(old);
             return "Вы взяли в руки: " + item.Name + ". Атака: " + player.Attack + ".";
+        }
+
+        if (item.Kind == Item.Armor)
+        {
+            Item old = player.Shield;
+            player.Bag.RemoveAt(index);
+            player.EquipShield(item);
+            if (old != null)
+                player.Bag.Add(old);
+            return "Вы надели: " + item.Name + ". Броня: " + player.Armor + ".";
         }
 
         return item.Name + ": этот предмет нельзя использовать.";
